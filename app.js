@@ -205,11 +205,13 @@ function cancelAdvance(){clearTimeout(advanceTimer);advanceTimer=null;advanceGen
 function solveStop(key){
   if(collected.has(key))return;
   collected.add(key);if(key==='phone')music.setChapterCompleted('joy',true);
-  updateProgress();
+  updateProgress();refreshContinueLabels();
   if(activeStop===key)$('.clue-ticket').classList.add('solved-ticket');
   $('#scene-response').textContent='';$('#scene-letter').hidden=true;
   announcer.textContent='✓';
 }
+function continueLabel(){return collected.size===3?'看祝福':'下一站';}
+function refreshContinueLabels(){for(const b of sheet.querySelectorAll('[data-continue=ready]'))b.textContent=continueLabel();}
 function continueStop(key){
   if(activeStop!==key||!sheet.open||!collected.has(key))return;
   const next=['phone','record','wish'].find(id=>!collected.has(id));
@@ -235,9 +237,9 @@ function openClue(key,button){
   for(const session of sessions.values())session.node.hidden=true;
   if(!sessions.has(key)){
     const node=document.createElement('div');node.className=`object-scene object-scene-${key}`;$('#clue-interaction').append(node);
-    sessions.set(key,{node,puzzle:stop.mount(node,{music,reducedMotion:reducedMotion.matches,onSolve:()=>solveStop(key),onContinue:()=>continueStop(key),onSignal:value=>signal(key,value)})});
+    sessions.set(key,{node,puzzle:stop.mount(node,{music,reducedMotion:reducedMotion.matches,onSolve:()=>solveStop(key),onContinue:()=>continueStop(key),getContinueLabel:continueLabel,onSignal:value=>signal(key,value)})});
   }
-  const session=sessions.get(key);session.node.hidden=false;session.puzzle.resume?.();
+  const session=sessions.get(key);session.node.hidden=false;session.puzzle.resume?.();refreshContinueLabels();
   const pos={phone:['61%','19%'],record:['45%','62%'],wish:['47%','80%']}[key];
   experience.style.setProperty('--focus-x',pos[0]);experience.style.setProperty('--focus-y',pos[1]);
   experience.dataset.focus=key;

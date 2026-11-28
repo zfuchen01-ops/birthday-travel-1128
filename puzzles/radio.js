@@ -4,13 +4,13 @@ import {confirmAndContinue} from './continue-button.js';
 import {mountRadioPaper} from './radio-paper.js';
 /**
  * A fictional birthday receiver: calendar dates control clarity, not a live broadcast.
- * Include radio.css, then mountRadioPuzzle(container, {onSolve, onContinue, onSignal, music}).
+ * Include radio.css, then mountRadioPuzzle(container, {onSolve, onContinue, getContinueLabel, onSignal, music}).
  * music is the optional mountMusicPlayer() instance. It owns actual playback;
  * this puzzle never claims that a missing source is playing and never pauses it.
  * onSignal receives {clarity, frequency, tuned} initially and as reception changes.
  * A revealed note stays available; tuning remains interactive after onSolve.
  */
-export function mountRadioPuzzle(container, {onSolve, onContinue, onSignal, reducedMotion = false, music} = {}) {
+export function mountRadioPuzzle(container, {onSolve, onContinue, getContinueLabel, onSignal, reducedMotion = false, music} = {}) {
   // The dial moves continuously; only the displayed date and clue use integers.
   const MIN = 14, MAX = 42, INITIAL = 21, TARGET = 28, HOLD_MS = 160;
   // Serial days continue across November/December, keeping every tick equally spaced.
@@ -55,7 +55,7 @@ export function mountRadioPuzzle(container, {onSolve, onContinue, onSignal, redu
   const emission=mountRadioPaper(root,{reducedMotion,onReady(){note.inert=false;note.removeAttribute('aria-hidden');if(!solved)submit.disabled=false;root.dataset.noteReady='true';}});
 
   const wave=mountRadioWave($('.radio-flow-wave'),{music,reducedMotion});
-  const lyricPaper=mountPaperLyrics($('.radio-broadcast-paper'),{music,id:'joy',enabled:()=>tuned,reducedMotion});
+  const lyricPaper=mountPaperLyrics($('.radio-broadcast-paper'),{music,id:'joy',reducedMotion});
   function stopInk(){wave.suspend();lyricPaper.suspend();}
   function startInk(){wave.resume();lyricPaper.resume();}
   document.addEventListener('visibilitychange',()=>document.hidden?stopInk():startInk(),listenerOptions);
@@ -201,7 +201,7 @@ export function mountRadioPuzzle(container, {onSolve, onContinue, onSignal, redu
     root.classList.add('radio-solved');
     const restoreFocus = document.activeElement === input || document.activeElement === submit;
     input.disabled = true; submit.disabled = true;
-    confirmAndContinue(submit,{onContinue,signal:listenerOptions.signal});
+    confirmAndContinue(submit,{label:getContinueLabel,onContinue,signal:listenerOptions.signal});
     noteMessage.textContent = '';
     announcer.textContent = '答案正确。';
     if (restoreFocus) knob.focus({preventScroll:true});

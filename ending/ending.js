@@ -38,7 +38,7 @@ export function mountBirthdayEnding(container,{
   <div class="ending-wordline" aria-hidden="true"><span class="ending-word word-joy">快乐</span><span class="ending-word word-birthday">birthday</span><span class="ending-word word-you"><span class="ending-close-word">Close </span><span class="ending-to-you">to You</span></span></div>
   <p class="ending-phase-note" aria-hidden="true"></p>
   <div class="ending-delivered" hidden><h2 class="ending-final-line"><span>快乐 birthday to you</span><i aria-hidden="true"></i></h2><p class="ending-final-line"><span>生日快乐，</span><i aria-hidden="true"></i></p><p class="ending-final-line"><span>今年看到燕子现场～</span><i aria-hidden="true"></i></p></div>
-  <footer class="ending-controls" hidden><button type="button" data-ending-action="read">再看祝福</button><button type="button" data-ending-action="replay">重播</button>${typeof onExplore==='function'?'<button type="button" data-ending-action="explore">返回地图</button>':''}</footer>
+  <footer class="ending-controls" hidden><button type="button" data-ending-action="read">展开信纸</button><button type="button" data-ending-action="replay">重播</button>${typeof onExplore==='function'?'<button type="button" data-ending-action="explore">返回地图</button>':''}</footer>
   <div class="ending-sr"><h2>快乐 birthday to you</h2>${lines.map(line=>`<p>${escape(line)}</p>`).join('')}</div><p class="ending-sr ending-announcer" role="status" aria-live="polite"></p>`;
   container.append(root);
   const leader=document.createElementNS('http://www.w3.org/2000/svg','svg');leader.classList.add('ending-letter-swallow');leader.setAttribute('viewBox','-70 -50 140 108');leader.setAttribute('aria-hidden','true');

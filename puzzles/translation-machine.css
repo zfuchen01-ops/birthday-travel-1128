@@ -147,3 +147,10 @@
 .tm-song-card.is-candidate{visibility:visible!important;opacity:1!important;outline:1px dashed #b2785f;outline-offset:5px}
 .tm-song-card.is-candidate:after{content:'下一张';position:absolute;right:0;bottom:-22px;font:10px sans-serif;color:#7b6653}
 .tm-candidate-preview{z-index:10}
+/* The reading aperture keeps its height while input and output move independently. */
+.tm-window{top:40px;height:107px;background-color:#fffdf3}
+.tm-window-title{top:20px;font-size:10px;letter-spacing:.2px}
+.tm-lyrics{top:38px;left:13px;right:13px;max-height:none;min-height:48px;font-size:16px;line-height:1.4;text-wrap:balance;overflow-wrap:break-word;white-space:pre-line}
+.tm-controls{top:151px}
+.tm-window .tm-paper-gauge{opacity:.25}
+.tm-window:after{opacity:.45}

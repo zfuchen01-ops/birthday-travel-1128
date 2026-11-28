@@ -63,9 +63,9 @@ export function mountMusicPlayer(container) {
   let yellowOwned=false,yellowStatus='idle',handoffGeneration=0,handoffPromise=null,lyricOwner=null,handoffTimer=0;
   function snapshot(id=currentId){
     if(id==='everyday'&&yellowOwned)id='yellow';
-    const d=decks.get(id),a=d?.audio;
+    const d=decks.get(id),a=d?.audio,lyricDeck=decks.get(id===currentId?(lyricOwner||id):id);
     return{id,lyricId:id===currentId?(lyricOwner||id):id,currentTime:a?.currentTime||0,duration:Number.isFinite(a?.duration)?a.duration:0,
-      ended:Boolean(a?.ended),lyricTime:decks.get(id===currentId?(lyricOwner||id):id)?.audio?.currentTime||0,playing:Boolean(a&&!a.paused&&!a.ended&&a.readyState>=3&&!a.seeking&&!userPaused),paused:Boolean(userPaused||!a||a.paused),userPaused,
+      source:d?.boundSource||d?.config.src||'',lyricSource:lyricDeck?.boundSource||lyricDeck?.config.src||'',error:Boolean(a?.error||(id===currentId&&state==='error')),ended:Boolean(a?.ended),lyricTime:decks.get(id===currentId?(lyricOwner||id):id)?.audio?.currentTime||0,playing:Boolean(a&&!a.paused&&!a.ended&&a.readyState>=3&&!a.seeking&&!userPaused),paused:Boolean(userPaused||!a||a.paused),userPaused,
       muted,volume,level:muted?0:volume,waiting:Boolean(a&&!a.paused&&a.readyState<3),yellowOwned,yellowStatus};
   }
   function readWave(id=currentId){

@@ -1,7 +1,8 @@
 import {paperFriction,paperContact,stopPaperSound} from '../sound/paper-sound.js';
 import {confirmAndContinue} from './continue-button.js';
 import {EXAMPLE_LYRICS,lyricAt} from './lyric-cues.js';
-import {cueAt} from '../music/lyric-data.js';
+import {lyricFrame,markLyricFrame} from '../music/lyric-state.js';
+import {TRANSLATION_EXAMPLES} from './translation-examples.js';
 import {mountTranslationAudio} from './translation-audio.js';
 import {songPaper,paperImage,paperGrain} from './paper-material.js';
 const SONGS=[
@@ -82,7 +83,7 @@ function mountPaperTransport(canvas){
   return{render,resize,freeze(){ro.disconnect();},destroy(){ro.disconnect();textures.clear();ctx.clearRect(0,0,canvas.width,canvas.height);}};
 }
 
-export function mountTranslationMachine(container,{music,onSolve,onContinue,onSignal,reducedMotion=false,audioFactory=mountTranslationAudio}={}){
+export function mountTranslationMachine(container,{music,onSolve,onContinue,getContinueLabel,onSignal,reducedMotion=false,audioFactory=mountTranslationAudio}={}){
   const doc=container.ownerDocument,id=`translation-machine-${++serial}`;
   if(!doc.querySelector('link[data-translation-machine-style]')){const link=doc.createElement('link');link.rel='stylesheet';link.href=new URL('./translation-machine.css',import.meta.url).href;link.dataset.translationMachineStyle='';doc.head.append(link);}
   const sheet=container.closest('#clue-sheet');sheet?.setAttribute('data-translation-machine','');
@@ -141,13 +142,17 @@ export function mountTranslationMachine(container,{music,onSolve,onContinue,onSi
   function stopPreview(){previewSerial++;previewId=null;clearPreviewError();audio.stop();audioState={id:null,status:'idle'};root.dataset.audio='idle';root.dataset.audioPlaying='false';if(!destroyed){renderBelt();updateListen();}}
   function signal(){onSignal?.({clarity:solved?1:.15+jobs.filter(j=>j.status==='collected').length*.25});}
   function renderBelt(){
-    const example=audioState.id&&['playing','paused','loading'].includes(audioState.status),s=music?.snapshot?.('everyday');
-    const time=example?(audioState.currentTime||0):(s?.lyricTime??s?.currentTime??0),text=example?lyricAt(EXAMPLE_LYRICS[audioState.id],time):(cueAt(s?.lyricId||s?.id||'everyday',time)?.text||'');
-    const title=example?SONGS.find(s=>s.id===audioState.id)?.title||'':s?.lyricId==='yellow'?'黄宣 · 同名的下一首':'天天';if($('.tm-window-title').textContent!==title)$('.tm-window-title').textContent=title;
-    const line=$('.tm-lyrics');if(line.textContent!==text){line.textContent=text;if(!reducedMotion)line.animate([{transform:'translateY(10px)',opacity:0},{transform:'none',opacity:1}],{duration:160,easing:'ease-out'});}
-    const stamp=example&&audioState.status==='playing'?`${Math.floor(time)}s`:'';if($('.tm-audio-time').textContent!==stamp)$('.tm-audio-time').textContent=stamp;
+    // A loading/failed excerpt does not own the audible lyric line. The bed continues.
+    const example=audioState.id&&['playing','paused'].includes(audioState.status);
+    const snapshot=music?.snapshot?.('everyday')||{id:'everyday'},id=example?audioState.id:snapshot.lyricId||snapshot.id||'everyday';
+    const read=example?lyricFrame({paused:audioState.status==='paused'},{id,time:audioState.currentTime||0,cues:EXAMPLE_LYRICS[id],source:TRANSLATION_EXAMPLES[id]?.src}):lyricFrame(snapshot);
+    const title=example?SONGS.find(song=>song.id===id)?.title||'':id==='yellow'?'黄宣 · Close to You':'陶喆 · 天天';
+    if($('.tm-window-title').textContent!==title)$('.tm-window-title').textContent=title;
+    const line=$('.tm-lyrics');if(line.textContent!==read.text)line.textContent=read.text;
+    const offset=read.cue&&!reducedMotion?3-6*read.progress:0;line.style.transform=`translateY(${offset.toFixed(3)}px)`;line.style.opacity=read.cue?'1':'.62';
+    const stamp=`${Math.floor(read.time)}s`;if($('.tm-audio-time').textContent!==stamp)$('.tm-audio-time').textContent=stamp;
     root.style.setProperty('--paper-gauge',String(audioState.progress||0));
-    root.dataset.lyricTime=time.toFixed(3);root.dataset.lyric=text;root.dataset.lyricSource=example?audioState.id:s?.lyricId||'everyday';
+    markLyricFrame($('.tm-window'),read);root.dataset.lyricTime=read.time.toFixed(3);root.dataset.lyric=read.text;root.dataset.lyricSource=id;root.dataset.lyricOffset=offset.toFixed(3);
   }
   function updateListen(){root.querySelectorAll('.tm-relisten').forEach(b=>{const thisOne=b.dataset.audio===audioState.id,playing=thisOne&&audioState.status==='playing';b.textContent=playing?'停止':thisOne&&audioState.status==='loading'?'载入中':'重听';b.setAttribute('aria-pressed',String(playing));});}
   function updateCards(){
@@ -235,7 +240,7 @@ export function mountTranslationMachine(container,{music,onSolve,onContinue,onSi
   const HINTS=['找唱片实际使用的英文名，不是逐字翻译。','英文名一共 3 个词。','三个词分别是 5、2、3 个字母。'];
   $('.tm-hint').addEventListener('click',()=>{hint=Math.min(3,hint+1);$('.tm-hint-copy').textContent=HINTS[hint-1];$('.tm-hint').textContent=hint<3?'再提示':'提示';},opts);
   const input=$('.tm-answer');input.addEventListener('compositionstart',()=>composing=true,opts);input.addEventListener('compositionend',()=>composing=false,opts);input.addEventListener('input',()=>{input.removeAttribute('aria-invalid');$('.tm-answer-message').textContent='';},opts);
-  function updatePS(){const show=solved&&formal?.done&&music?.snapshot?.().yellowOwned;$('.tm-ps').hidden=!show;if(show)$('.tm-ps').textContent='PS：没骗你，《天天》的英文名真的叫 Close to You。于是，偷偷接了一首黄宣的同名歌。';}
+  function updatePS(){const show=solved&&formal?.done&&music?.snapshot?.().yellowOwned;$('.tm-ps').hidden=!show;if(show)$('.tm-ps').textContent='《天天》的英文名真的是 Close to You，接下来这首是黄宣的同名歌。';}
   async function attemptHandoff(){if(!formal||formal.pending||music?.snapshot?.().yellowOwned)return;formal.pending=true;formal.requested=true;$('.tm-handoff-retry').hidden=true;const ok=await music?.handoffToYellow?.();formal.pending=false;if(destroyed)return;if(!ok){if(suspended||music?.snapshot?.().userPaused)formal.requested=false;else{$('.tm-handoff-retry').hidden=false;$('.tm-handoff-retry').textContent='接歌暂不可用 · 重试';}}updatePS();}
   $('.tm-handoff-retry').addEventListener('click',()=>void attemptHandoff(),opts);
   $('.tm-answer-slip').addEventListener('submit',e=>{e.preventDefault();if(!answerReady||solved||suspended||composing)return;const answer=input.value.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{S}\s]+/gu,'');if(answer!=='closetoyou'){input.setAttribute('aria-invalid','true');$('.tm-answer-message').textContent=input.value.trim()?'再看看两张纸条上的对应关系。':'先填入歌名。';return;}solved=true;input.readOnly=true;input.removeAttribute('aria-invalid');$('.tm-submit').disabled=true;root.classList.add('translation-solved');$('.tm-answer-message').textContent='';formal={p:0,elapsed:0,requested:false,pending:false,done:false};$('.tm-formal-roll').hidden=false;$('.tm-formal-paper').innerHTML='<span>天天 · 陶喆</span><span>Close to You</span>';setStatus('卷出译名');updateCards();},opts);
@@ -243,7 +248,7 @@ export function mountTranslationMachine(container,{music,onSolve,onContinue,onSi
     if(feeding){feeding.elapsed+=dt;feeding.progress=clamp(feeding.elapsed/feeding.duration);root.style.setProperty('--input-travel',`${feeding.progress*176%8}px`);if(feeding.progress>=1){if(feeding.phase==='align'){feeding.phase='feed';feeding.progress=0;feeding.elapsed=0;feeding.duration=reducedMotion?130:350;audio.mechanical?.('feed');updateCards();}else swallowed();}drawInput();changed=true;}
     for(const j of jobs)if(j.status==='processing'){j.elapsed+=dt;if(j.elapsed>=800){j.status='ready';changed=true;}}
     promoteOutput();if(changed)drawOutput();renderBelt();
-    if(formal&&!formal.done&&!music?.snapshot?.().userPaused&&!document.hidden){formal.elapsed=Math.min(2800,formal.elapsed+dt);formal.p=formal.elapsed/2800;root.dataset.formalProgress=formal.p.toFixed(5);$('.tm-formal-paper').style.transform=`translateY(${-48*(reducedMotion?(formal.p>.5?1:0):ease(formal.p))}px)`;if(formal.p>=.5&&!formal.requested)void attemptHandoff();if(formal.p>=1){formal.done=true;$('.tm-answer-stamp').hidden=false;confirmAndContinue($('.tm-submit'),{label:'读信',confirmation:'读信',onContinue,signal:controller.signal});onSolve?.('Close to You');setStatus('完成');updatePS();}}
+    if(formal&&!formal.done&&!music?.snapshot?.().userPaused&&!document.hidden){formal.elapsed=Math.min(2800,formal.elapsed+dt);formal.p=formal.elapsed/2800;root.dataset.formalProgress=formal.p.toFixed(5);$('.tm-formal-paper').style.transform=`translateY(${-48*(reducedMotion?(formal.p>.5?1:0):ease(formal.p))}px)`;if(formal.p>=.5&&!formal.requested)void attemptHandoff();if(formal.p>=1){formal.done=true;$('.tm-answer-stamp').hidden=false;confirmAndContinue($('.tm-submit'),{label:getContinueLabel,confirmation:getContinueLabel?.()||'下一站',onContinue,signal:controller.signal});onSolve?.('Close to You');setStatus('完成');updatePS();}}
     if(formal?.done&&!formal.requested&&!music?.snapshot?.().userPaused)void attemptHandoff();frame=requestAnimationFrame(tick);
   }
   // The receiving bay is fixed. Hints and receipts follow it in document flow.

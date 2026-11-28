@@ -9,3 +9,9 @@
 @media(prefers-reduced-motion:reduce){.paper-lyrics-aperture span{will-change:auto}}
 
 .paper-lyrics--right .paper-lyrics-aperture span{max-width:100%;overflow-wrap:normal;text-wrap:balance}
+/* V14: one complete readable line block, with travel contained inside its margins. */
+.paper-lyrics[hidden]{display:none}
+.paper-lyrics-aperture,.paper-lyrics--right .paper-lyrics-aperture{height:auto;min-height:76px;margin:0 26px;overflow:visible}
+.paper-lyrics-aperture span,.paper-lyrics--right .paper-lyrics-aperture span{font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:break-word;text-wrap:balance;max-width:100%;padding:10px 0}
+.record-start-hint{display:inline-block;opacity:1;transition:opacity .25s}
+.record-puzzle[data-spin=latched] .record-start-hint{opacity:0;visibility:hidden}

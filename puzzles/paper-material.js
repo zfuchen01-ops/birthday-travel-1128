@@ -8,7 +8,7 @@ export function paintPaper(g,w,h,color=PAPER_WHITE,seed=1128){
   g.strokeStyle='#ffffffaa';g.lineWidth=1.2;g.strokeRect(.7,.7,w-1.4,h-1.4);
 }
 export function songPaper(song,output=false){
-  const key=song.id+(output?'-out-'+(song.english||''):'-v07');if(cache.has(key))return cache.get(key);
+  const key=song.id+(output?'-out-'+(song.english||''):'-v14');if(cache.has(key))return cache.get(key);
   const c=document.createElement('canvas');c.width=output?900:320;c.height=output?312:440;const g=c.getContext('2d');
   paintPaper(g,c.width,c.height,output?PAPER_WHITE:({yesterday:'#ecddb6',heart:'#d5e5e1',everyday:'#f4e3cc'}[song.id]||song.color));
   g.fillStyle=PAPER_INK;g.strokeStyle='#203e5033';g.lineWidth=1;
@@ -28,7 +28,7 @@ export function songPaper(song,output=false){
       g.fillStyle='#f2ebcc';g.beginPath();g.arc(248,115,20,0,Math.PI*2);g.fill();g.strokeStyle='#91b8b1';g.beginPath();g.moveTo(42,153);g.lineTo(280,153);g.stroke();
       g.fillStyle='#476c78';g.beginPath();g.moveTo(55,222);g.lineTo(270,222);g.lineTo(241,247);g.lineTo(76,247);g.fill();g.fillStyle='#a1bcbc';g.fillRect(90,190,137,31);g.fillRect(118,174,58,16);g.fillRect(188,160,21,30);g.fillStyle='#476c78';for(let i=0;i<6;i++)g.fillRect(101+i*20,202,9,5);
       g.strokeStyle='#729da5';for(let i=0;i<3;i++){g.beginPath();g.moveTo(38,260+i*14);for(let x=38;x<=282;x+=4)g.lineTo(x,260+i*14+Math.sin(x/24)*4);g.stroke();}
-      g.strokeStyle='#c7765c';g.beginPath();g.moveTo(25,403);g.lineTo(293,403);g.moveTo(270,400);g.lineTo(280,403);g.lineTo(270,406);g.stroke();
+      g.strokeStyle='#c7765c';g.beginPath();g.moveTo(25,306);g.lineTo(293,306);g.moveTo(270,303);g.lineTo(280,306);g.lineTo(270,309);g.stroke();
       g.globalCompositeOperation='destination-out';for(const x of [0,320]){g.beginPath();g.arc(x,221,8,0,Math.PI*2);g.fill();}g.globalCompositeOperation='source-over';
     }else{
       g.fillStyle='#fff4dc';g.fillRect(52,115,212,160);g.strokeStyle='#c8b897';g.strokeRect(52,115,212,160);g.beginPath();g.moveTo(158,115);g.lineTo(158,275);g.moveTo(52,195);g.lineTo(264,195);g.stroke();
@@ -37,7 +37,8 @@ export function songPaper(song,output=false){
       g.fillStyle='#fff8e9';g.beginPath();g.moveTo(285,0);g.lineTo(320,36);g.lineTo(285,22);g.fill();g.strokeStyle='#c4a982';g.beginPath();g.moveTo(285,0);g.lineTo(285,22);g.lineTo(320,36);g.stroke();
       g.globalCompositeOperation='destination-out';for(let x=0;x<320;x+=16){g.beginPath();g.moveTo(x,440);g.lineTo(x+8,434);g.lineTo(x+16,440);g.fill();}g.globalCompositeOperation='source-over';
     }
-    g.fillStyle=PAPER_INK;g.font='600 38px "PingFang SC","Microsoft YaHei",sans-serif';g.fillText(song.title,25,352,280);g.font='24px Georgia';g.fillText(song.artist,25,381,280);
+    g.fillStyle=PAPER_INK;g.font='600 38px "PingFang SC","Microsoft YaHei",sans-serif';g.fillText(song.title,25,340,280);g.font='24px Georgia';g.fillText(song.artist,25,370,280);
+    const line={yesterday:'When I was young',heart:'Every night in my dreams',everyday:'我想要你在我身边'}[song.id];if(line){g.font='italic 25px Georgia,"PingFang SC",serif';g.fillStyle='#415e66';const lines=song.id==='heart'?['Every night','in my dreams']:[line];lines.forEach((text,i)=>g.fillText(text,25,404+i*25,276));}
   }
   cache.set(key,c);return c;
 }
