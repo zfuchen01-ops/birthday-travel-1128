@@ -1,0 +1,17 @@
+.paper-lyrics{position:relative;background:#fffdf3;color:#243f50;border:.6px solid #bcc8c3;box-shadow:0 2px 4px #324e5812;isolation:isolate;font:15px/1.6 var(--body,sans-serif);overflow:hidden}
+.paper-lyrics:before{content:'';position:absolute;inset:0;opacity:.35;background:repeating-linear-gradient(7deg,transparent 0 13px,#9c9c8020 13.3px 13.8px,transparent 14px 19px);pointer-events:none}
+.paper-lyrics-aperture{position:relative;min-height:62px;margin:0 15px;display:flex;align-items:center;overflow:hidden}
+.paper-lyrics-aperture span{display:block;position:relative;will-change:transform}
+.paper-lyrics--right .paper-lyrics-aperture{height:54px;min-height:54px;margin:0 14px;white-space:normal;font:15px/1.5 Georgia,serif}
+.paper-lyrics--right:after{content:'';position:absolute;inset:0;box-shadow:inset 0 3px 4px #183e4d16;pointer-events:none}
+.radio-broadcast-paper{position:relative;z-index:1;margin:14px 8px 0}
+.radio-broadcast-paper:before{content:'';position:absolute;inset:-3px -2px 4px;border:.5px solid #b7c5bd;background:#edead9;transform:rotate(-1deg);z-index:-1}
+@media(prefers-reduced-motion:reduce){.paper-lyrics-aperture span{will-change:auto}}
+
+.paper-lyrics--right .paper-lyrics-aperture span{max-width:100%;overflow-wrap:normal;text-wrap:balance}
+/* V14: one complete readable line block, with travel contained inside its margins. */
+.paper-lyrics[hidden]{display:none}
+.paper-lyrics-aperture,.paper-lyrics--right .paper-lyrics-aperture{height:auto;min-height:76px;margin:0 26px;overflow:visible}
+.paper-lyrics-aperture span,.paper-lyrics--right .paper-lyrics-aperture span{font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:break-word;text-wrap:balance;max-width:100%;padding:10px 0}
+.record-start-hint{display:inline-block;opacity:1;transition:opacity .25s}
+.record-puzzle[data-spin=latched] .record-start-hint{opacity:0;visibility:hidden}
