@@ -1,41 +1,21 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-loading="true">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#071b55">
   <meta name="description" content="一通生日来电，一张只为你展开的夜行地图。">
-  <title>祝 xiaoyu 生日快乐</title>
-  <link rel="preload" href="assets/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="call-slider.css">
-  <link rel="stylesheet" href="puzzles/phone.css">
-  <link rel="stylesheet" href="puzzles.css">
-  <link rel="stylesheet" href="envelope/envelope.css">
-  <link rel="stylesheet" href="envelope/atlas.css">
-  <link rel="stylesheet" href="music/player.css">
-  <link rel="stylesheet" href="music/paper-lyrics.css">
-  <link rel="stylesheet" href="puzzles/record-motion.css">
-  <link rel="stylesheet" href="puzzles/radio.css">
-  <link rel="stylesheet" href="exploration.css">
-  <link rel="stylesheet" href="envelope/map-labels.css">
-  <link rel="stylesheet" href="puzzles/translation.css">
-  <link rel="stylesheet" href="ending/ending.css">
-  <link rel="stylesheet" href="daylight.css">
-  <link rel="stylesheet" href="daylight-chapters.css">
-  <link rel="stylesheet" href="puzzles/translation-machine.css" data-translation-machine-style>
-  <script src="app.js" type="module"></script>
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/svg+xml" href="assets/phone.svg">
-</head>
-<body>
+  <title>祝 yuzi 生日快乐</title>
+  <script src="load-5067a0a41396.js" type="module"></script>
+<style>html[data-loading] body{margin:0;background:#e2f0ee}html[data-loading] #experience{visibility:hidden;pointer-events:none}#load-screen{position:fixed;inset:0;z-index:2147483640;display:grid;place-items:center;padding:32px;background:linear-gradient(160deg,#d7edf4,#eef3e9 68%,#f8f2df);color:#264653;font-family:system-ui,-apple-system,sans-serif}.load-card{width:min(100%,310px)}.load-mark{width:42px;height:32px;margin:0 0 32px;border:1px solid #4b756e;position:relative;transform:rotate(-5deg)}.load-mark:after{content:'';position:absolute;width:28px;height:28px;left:6px;top:-15px;border-bottom:1px solid #4b756e;border-right:1px solid #4b756e;transform:rotate(45deg)}#load-screen h1{font-size:23px;font-weight:500;letter-spacing:.04em;margin:0 0 36px}#load-percent{font:46px/1.1 ui-monospace,monospace}#load-progress{display:block;width:100%;height:3px;margin:17px 0 12px;border:0;appearance:none;background:#446c6526;border-radius:2px}#load-progress::-webkit-progress-bar{background:#446c6526}#load-progress::-webkit-progress-value{background:#287b61}#load-amount{font:12px ui-monospace,monospace;color:#4a686d}#load-note{font-size:13px;line-height:1.8;min-height:48px;margin-top:24px;color:#4a686d}#load-retry{font:inherit;border:0;border-radius:22px;padding:12px 22px;background:#287b61;color:white;min-height:44px}#load-screen [hidden]{display:none}</style><meta name="robots" content="noindex,nofollow"><link rel="icon" href="assets/phone.svg" type="image/svg+xml"></head>
+<body><section id="load-screen" aria-label="加载生日旅行"><div class="load-card"><div class="load-mark" aria-hidden="true"></div><h1>祝 yuzi 生日快乐</h1><div id="load-percent">0%</div><progress id="load-progress" max="100" value="0" aria-label="下载进度"></progress><div id="load-amount"></div><p id="load-note" role="status">正在连接…</p><button id="load-retry" hidden>重试下载</button></div></section>
   <main id="experience" data-phase="incoming" aria-label="生日来电与旅行地图">
     <div class="edge-rule" aria-hidden="true"></div>
     <div id="map-world">
       <header class="atlas-heading poster-ink" aria-hidden="true"><span>A LETTER AFTER DARK</span><h1>NIGHT ROUTE</h1><p>11.28</p></header>
       
       <div id="night-atlas" class="map-plane">
-        <img class="atlas-print" src="envelope/landscape-map-raster.png" alt="从同一封信展开的旅行地图，风里、回声、花开三处可以自由探索" draggable="false">
+        <img class="atlas-print" data-load-src="envelope/landscape-map-raster.webp" alt="从同一封信展开的旅行地图，风里、回声、花开三处可以自由探索" draggable="false">
         <svg class="route-layer" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true"><path class="route-line" pathLength="1" d="M365.863 170.095 C383 280 286 425 271.518 562.190 C282 619 313 664 281.317 717.064"/></svg>
         <div class="station-wrap" hidden><button class="station" data-stop="phone" aria-label="探索风里" disabled>风里</button></div>
         <div class="station-wrap" hidden><button class="station" data-stop="record" aria-label="探索回声" disabled>回声</button></div>
@@ -50,7 +30,7 @@
       <button id="answer-call" type="button" aria-label="接听电话">
         <span class="call-ripple ripple-one" aria-hidden="true"></span>
         <span class="call-ripple ripple-two" aria-hidden="true"></span>
-        <span class="call-icon-core" aria-hidden="true"><img src="assets/phone.svg" alt=""></span>
+        <span class="call-icon-core" aria-hidden="true"><img data-load-src="assets/phone.svg" alt=""></span>
       </button>
     </div>
 
