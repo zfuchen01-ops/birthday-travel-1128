@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071b55">
+  <meta name="description" content="一通生日来电，一张只为你展开的夜行地图。">
+  <title>生日旅行</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/phone.svg">
+  <link rel="preload" href="assets/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="call-slider.css">
+  <link rel="stylesheet" href="puzzles/phone.css">
+  <link rel="stylesheet" href="puzzles.css">
+  <link rel="stylesheet" href="envelope/envelope.css">
+  <link rel="stylesheet" href="envelope/atlas.css">
+  <link rel="stylesheet" href="music/player.css">
+  <link rel="stylesheet" href="music/paper-lyrics.css">
+  <link rel="stylesheet" href="puzzles/record-motion.css">
+  <link rel="stylesheet" href="puzzles/radio.css">
+  <link rel="stylesheet" href="exploration.css">
+  <link rel="stylesheet" href="envelope/map-labels.css">
+  <link rel="stylesheet" href="puzzles/translation.css">
+  <link rel="stylesheet" href="ending/ending.css">
+  <link rel="stylesheet" href="daylight.css">
+  <link rel="stylesheet" href="daylight-chapters.css">
+  <link rel="stylesheet" href="puzzles/translation-machine.css" data-translation-machine-style>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <main id="experience" data-phase="incoming" aria-label="生日来电与旅行地图">
+    <div class="edge-rule" aria-hidden="true"></div>
+    <div id="map-world">
+      <header class="atlas-heading poster-ink" aria-hidden="true"><span>A LETTER AFTER DARK</span><h1>NIGHT ROUTE</h1><p>11.28</p></header>
+      
+      <div id="night-atlas" class="map-plane">
+        <img class="atlas-print" src="envelope/landscape-map-raster.png" alt="从同一封信展开的旅行地图，风里、回声、花开三处可以自由探索" draggable="false">
+        <svg class="route-layer" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true"><path class="route-line" pathLength="1" d="M365.863 170.095 C383 280 286 425 271.518 562.190 C282 619 313 664 281.317 717.064"/></svg>
+        <div class="station-wrap" hidden><button class="station" data-stop="phone" aria-label="探索风里" disabled>风里</button></div>
+        <div class="station-wrap" hidden><button class="station" data-stop="record" aria-label="探索回声" disabled>回声</button></div>
+        <div class="station-wrap" hidden><button class="station" data-stop="wish" aria-label="探索花开" disabled>花开</button></div>
+      </div>
+      <div class="map-mementos poster-ink"><button class="map-letter" id="open-letter" disabled aria-label="展开还没写完的信"><span><small>TO YOU</small><b id="letter-status">查看信纸</b></span><span class="letter-seams" aria-hidden="true"><i data-word="phone"></i><i data-word="record"></i><i data-word="wish"></i></span></button></div>
+    </div>
+
+    <div id="music-controls"></div>
+    <header class="incoming-heading" hidden aria-hidden="true"></header>
+    <div id="call-panel" class="call-panel">
+      <button id="answer-call" type="button" aria-label="接听电话">
+        <span class="call-ripple ripple-one" aria-hidden="true"></span>
+        <span class="call-ripple ripple-two" aria-hidden="true"></span>
+        <span class="call-icon-core" aria-hidden="true"><img src="assets/phone.svg" alt=""></span>
+      </button>
+    </div>
+
+    <div id="explore-controls" hidden>
+      <div class="explore-topline"><span id="explore-prompt"></span><button id="enable-leaf-motion" type="button" aria-label="开启倾斜互动">倾斜互动</button><button id="replay" aria-label="重播开场">重播 ↺</button></div>
+
+    </div>
+    <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <noscript><p class="noscript">请开启 JavaScript，接听这通生日来电。</p></noscript>
+  </main>
+
+  <dialog id="clue-sheet" aria-labelledby="clue-title">
+    <div class="clue-ticket">
+      <div class="clue-top"><span id="clue-english">ON THE AIR</span><div class="scene-actions"><button id="scene-sound" aria-label="声音设置">声音</button><button id="close-clue" aria-label="返回夜间地图">×</button></div></div>
+      <h2 id="clue-title">风里</h2><p id="clue-body"></p>
+      <div class="scene-atmosphere" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="clue-interaction"></div>
+      <p id="scene-response" role="status" aria-live="polite"></p>
+      <button id="scene-letter" hidden>把信展开</button>
+      <nav class="scene-roam" aria-label="随处走走"><button data-roam="phone">风里</button><button data-roam="record">回声</button><button data-roam="wish">花开</button></nav>
+    </div>
+  </dialog>
+  <dialog id="letter-sheet" aria-labelledby="letter-title">
+    <button id="close-letter" aria-label="合上信纸">×</button><span class="letter-heading">TO YOU</span>
+    <h2 id="letter-title">11.28</h2>
+    <div class="letter-line"><small>风里</small><button data-letter-stop="phone" class="empty">____</button></div>
+    <div class="letter-line"><small>回声</small><button data-letter-stop="record" class="empty">____</button></div>
+    <div class="letter-line"><small>花开</small><button data-letter-stop="wish" class="empty">____</button></div>
+    <p id="letter-ending"></p><p class="letter-sign">11.28</p>
+    <button id="replay-delivery" hidden>再看燕子送信</button>
+  </dialog>
+</body>
+</html>

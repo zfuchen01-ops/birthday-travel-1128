@@ -1,0 +1,217 @@
+/* Freely visited places; the same atlas stays behind each playable object. */
+#experience[data-phase='explore'] .station-wrap{transition-delay:0s!important}
+#night-atlas .station:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+#night-atlas .station:hover .station-dot{transform:scale(1.35)}
+#experience[data-phase='explore'] .route-line{stroke-dashoffset:0;opacity:.58}
+.map-mementos{position:absolute;bottom:8.5%;left:8%;right:8%;color:var(--paper);display:flex;align-items:center;gap:16px;min-height:47px;border-top:1px solid #f5df4536;padding-top:12px}
+.memento-intro{font-size:10px;letter-spacing:2px;color:var(--yellow);white-space:nowrap}
+#pocket{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.pocket-empty{font-size:11px;letter-spacing:1px;opacity:.65}
+.pocket-item{border:0;border-bottom:1px solid #f5df4580;color:var(--yellow);background:none;font-size:12px;min-height:44px;transform:rotate(-4deg);padding:6px}
+.pocket-item:nth-child(2){transform:rotate(3deg);color:var(--paper)}.pocket-item:nth-child(3){color:#ff8068}
+#experience[data-focus] #night-atlas{transform:translate(-50%,-50%) scale(1.48);transform-origin:var(--focus-x,50%) var(--focus-y,50%);opacity:.58}
+#night-atlas{transition:transform .7s cubic-bezier(.2,.65,.2,1),opacity .6s}
+#experience[data-focus] .atlas-heading,#experience[data-focus] .map-mementos{opacity:.1!important;transition:opacity .45s}
+#experience[data-focus] .station-dot{box-shadow:0 0 0 calc(8px + var(--scene-signal,0)*18px) #f5df4518}
+#clue-sheet{--scene-signal:0;position:fixed;inset:0;margin:auto;width:min(500px,100vw);max-width:100vw;height:100dvh;max-height:none;background:transparent;border:0;box-shadow:none;padding:0;overflow-y:auto;overflow-x:hidden;color:var(--paper);color-scheme:dark;overscroll-behavior:contain;scrollbar-width:none}
+#clue-sheet::backdrop{background:#03133599;backdrop-filter:none}
+#clue-sheet[open]{animation:object-arrive .45s cubic-bezier(.2,.7,.2,1)}
+#clue-sheet .clue-ticket{position:relative;isolation:isolate;min-height:100%;padding:28px max(30px,8%) 30px;border:0;margin:0;background:linear-gradient(180deg,#071b55cc,transparent 25%,#071b5533 75%,#071b55d9)}
+.clue-top{position:sticky;top:max(12px,env(safe-area-inset-top));z-index:5;height:44px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#clue-sheet #clue-english{font:9px var(--mono);letter-spacing:1.5px;color:var(--yellow);margin:0;line-height:1.6;max-width:180px}
+.scene-actions{display:flex;align-items:center;gap:6px}#close-clue{color:var(--yellow);margin-right:-8px;font-size:29px}
+#scene-sound{background:transparent;color:var(--yellow);border:0;min-height:44px;min-width:44px;font-size:11px;padding:0}
+#clue-sheet #clue-title{position:relative;z-index:1;font-size:clamp(45px,15vw,70px);letter-spacing:8px;color:var(--yellow);margin:26px 0 12px;font-weight:500;line-height:1.2}
+#clue-sheet #clue-body{font-size:13px;color:var(--paper);letter-spacing:1px;margin:0 0 38px;line-height:1.8}
+#clue-interaction{position:relative;z-index:1;width:100%;margin:0 auto;max-width:330px}
+.object-scene{animation:object-arrive .42s ease-out}
+.scene-atmosphere{position:absolute;z-index:-1;inset:18% 0 15%;overflow:hidden;pointer-events:none}
+.scene-atmosphere i{position:absolute;width:310px;height:310px;border:1px solid #e9d84b25;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%) scale(calc(.8 + var(--scene-signal)*.2));transition:transform .25s,opacity .3s;opacity:calc(.35 + var(--scene-signal)*.6)}
+.scene-atmosphere i:nth-child(2){width:410px;height:410px}.scene-atmosphere i:nth-child(3){width:530px;height:530px}
+#scene-response{min-height:22px;font-size:12px;line-height:1.8;color:var(--yellow);text-align:center;margin:23px 0 10px;letter-spacing:1px}
+.scene-roam{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:30px;padding-top:12px;border-top:1px solid #f5df4533}
+.scene-roam button{min-height:44px;min-width:44px;border:0;background:none;color:#c2c8d4;font-size:12px;letter-spacing:2px;padding:6px}
+.scene-roam button[aria-current='true']{color:var(--yellow);border-bottom:1px solid var(--red)}
+#clue-sheet .radio-puzzle{max-width:300px;transform:rotate(-2deg)}
+#clue-sheet .radio-machine{border:1px solid #c6b97a;border-radius:8px;box-shadow:7px 9px 0 #020c2759;padding:15px 17px 0}
+#clue-sheet .radio-nameplate{font-size:12px;margin-bottom:13px}
+#clue-sheet .radio-mechanism{min-height:119px;padding-top:14px;grid-template-columns:minmax(0,1fr) 110px}
+#clue-sheet .radio-speaker>div{max-width:93px}#clue-sheet .radio-knob{width:87px;height:87px}
+#clue-sheet .radio-paper-wrap{color:var(--blue)}
+#clue-sheet .radio-tuning-controls>span{font-size:10px;letter-spacing:1px}
+#clue-sheet .radio-note-caption{font-size:10px}
+#clue-sheet .record-table{width:292px;height:310px;max-width:100%;transform:rotate(-7deg)}
+#clue-sheet .record-disc{width:264px;height:264px;border-color:#061336;box-shadow:0 0 0 1px #4a6194,8px 10px 0 #020a2377;background:#051033;transition:none}
+#clue-sheet .record-rings{inset:13px;background:repeating-radial-gradient(circle,transparent 0 3px,#4c65934d 3.5px 4px)}
+#clue-sheet .record-center{width:86px;height:86px;background:var(--red);color:var(--yellow)}
+#clue-sheet .record-center b{font-size:35px}.record-center i{margin-top:4px}
+#clue-sheet .record-etch.etch-one{left:83px;top:28px}#clue-sheet .record-etch.etch-two{left:51px;bottom:29px;font-size:7px}
+#clue-sheet .reading-mark{right:-6px;top:145px;color:var(--yellow);font-size:31px}
+#clue-sheet .record-puzzle .window-word{left:23px;top:3px;background:var(--yellow);color:var(--blue);padding:8px;transform:rotate(-9deg);font-size:17px;opacity:var(--alignment,.3);transition:opacity .3s}
+#clue-sheet .record-notch{border-color:var(--yellow)}
+#clue-sheet .record-controls{margin-top:9px;color:var(--paper)}
+#clue-sheet .turn-record{border:0;color:var(--yellow);font-size:30px}
+#clue-sheet .record-controls span{font-size:12px}
+#clue-sheet .record-puzzle.solved .record-controls{opacity:1;pointer-events:auto}
+#clue-sheet .lamp-board{height:310px;background:#f2e9c4;box-shadow:7px 9px 0 #020b2659;transform:rotate(3deg);border-radius:1px;--lx:50%;--ly:250px;color:var(--blue)}
+#clue-sheet .lamp-grid{border-color:#071b551c;background:repeating-linear-gradient(0deg,transparent 0 29px,#071b5509 29px 30px),repeating-linear-gradient(90deg,transparent 0 29px,#071b5509 29px 30px)}
+#clue-sheet .board-caption{top:20px;color:#071b55a0;font-size:9px}
+#clue-sheet .ink-target{border:0;width:75px;height:100px;top:70px;padding:0;transform:translateX(-50%) rotate(var(--flower-tilt,0deg));overflow:visible}
+#clue-sheet .ink-target:nth-of-type(2){top:135px;--flower-tilt:15deg}#clue-sheet .ink-target:nth-of-type(3){top:91px;--flower-tilt:-13deg}
+#clue-sheet .ink-target span{display:block;width:100%;height:100%;opacity:var(--bloom,.06);transform:scale(calc(.45 + var(--bloom,0)*.55));transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#clue-sheet .ink-target span svg{width:100%;height:100%;overflow:visible}
+#clue-sheet .ink-target i{display:none}#clue-sheet .ink-target.revealed span{--bloom:1}
+#clue-sheet .lamplight{width:178px;height:178px;background:radial-gradient(circle,#ffda3766,transparent 70%)}
+#clue-sheet .movable-lamp{width:38px;height:38px;border:1px solid #071b55;background:var(--yellow);box-shadow:3px 3px 0 #071b5533}
+#clue-sheet .movable-lamp img{filter:brightness(0) saturate(100%) invert(11%) sepia(58%) saturate(2300%) hue-rotate(204deg)}
+#clue-sheet .lamp-board.solved .movable-lamp,#clue-sheet .lamp-board.solved .lamplight{opacity:1}
+#clue-sheet .heat-marks{display:none}
+.bloom-trail{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--red);pointer-events:none;opacity:0;animation:bloom-dust 1.2s ease-out forwards}
+@keyframes bloom-dust{0%{opacity:.8;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-15px) scale(.2)}}
+@keyframes object-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(min-height:800px){#clue-sheet .clue-ticket{padding-top:40px}#clue-sheet #clue-title{margin-top:38px}#clue-sheet #clue-body{margin-bottom:50px}.scene-roam{margin-top:40px}}
+@media(max-height:720px){#clue-sheet .clue-ticket{padding-top:16px}#clue-sheet #clue-title{font-size:43px;margin-top:12px;margin-bottom:8px}#clue-sheet #clue-body{font-size:12px;margin-bottom:22px}.scene-roam{margin-top:12px;padding-top:4px}#scene-response{margin-top:15px}#clue-sheet .radio-mechanism{min-height:105px}#clue-sheet .lamp-board{height:280px}#clue-sheet .record-table{height:275px}#clue-sheet .record-disc{width:238px;height:238px}#clue-sheet .record-etch.etch-one{left:73px;top:26px}#clue-sheet .record-etch.etch-two{left:38px;bottom:25px}#clue-sheet .reading-mark{top:130px}.map-mementos{bottom:7%}}
+@media(prefers-reduced-motion:reduce){#night-atlas,.object-scene,#clue-sheet,#clue-sheet .ink-target span{transition:none!important;animation:none!important}.bloom-trail{display:none}}
+#experience[data-focus] #music-controls,#experience[data-focus] #explore-controls{visibility:hidden}
+#experience[data-focus] #night-atlas{opacity:.34}
+#clue-sheet .ink-target span{opacity:calc(.14 + var(--bloom,0)*.86)}
+
+.light-invitation{position:absolute;left:50%;bottom:17px;transform:translateX(-50%);font-size:11px;color:#071b55a0;letter-spacing:2px;pointer-events:none;transition:opacity .35s}.light-touched .light-invitation{opacity:0}
+/* The objects now leave words, not completion tokens. Pictures assist the record clue. */
+#clue-sheet[data-scene='record'] #clue-body{margin-bottom:22px}
+#clue-sheet[data-scene='record'] .record-table{width:252px;height:260px}
+#clue-sheet[data-scene='record'] .record-disc{width:226px;height:226px}
+#clue-sheet[data-scene='record'] .record-etch.etch-one{left:63px;top:24px}
+#clue-sheet[data-scene='record'] .record-etch.etch-two{left:30px;bottom:24px}
+#clue-sheet[data-scene='record'] .record-center{width:76px;height:76px}
+#clue-sheet[data-scene='record'] .reading-mark{right:-3px;top:120px}
+.record-memories{display:flex;justify-content:center;gap:26px;align-items:center;min-height:66px;margin:14px 0 17px}
+.record-memories>span{position:relative;display:block;width:45px;height:48px;transform:translateY(6px) rotate(-4deg);opacity:.08;transition:opacity .5s,transform .5s}
+.record-memories>span.appeared{opacity:1;transform:translateY(0) rotate(-4deg)}
+.memory-calendar{border:1px solid var(--paper);background:var(--paper);color:var(--blue);text-align:center}
+.memory-calendar i{display:block;background:var(--red);color:var(--yellow);height:13px;font:9px var(--mono);font-style:normal;padding-top:1px}
+.memory-calendar b{font:25px/31px var(--mono);font-weight:400}
+.memory-candle img{position:absolute;width:18px;height:20px;left:14px;top:0;filter:brightness(0) saturate(100%) invert(87%) sepia(71%) saturate(700%) hue-rotate(356deg)}
+.memory-candle i{position:absolute;left:17px;top:20px;width:13px;height:27px;background:repeating-linear-gradient(130deg,var(--paper) 0 5px,var(--red) 5px 9px)}
+.memory-gift{border:1px solid var(--yellow);margin-top:9px;height:35px!important;background:var(--red)}
+.memory-gift i{position:absolute;left:18px;top:-1px;bottom:-1px;width:8px;background:var(--yellow)}
+.memory-gift b:before,.memory-gift b:after{content:'';position:absolute;width:17px;height:11px;border:2px solid var(--yellow);top:-13px;border-radius:70% 70% 0 70%;left:3px;transform:rotate(10deg)}
+.memory-gift b:after{left:22px;transform:scaleX(-1) rotate(10deg)}
+.record-word-form{border-top:1px solid #f5df4550;padding-top:15px;color:var(--paper)}
+.record-word-form label{font-size:12px;letter-spacing:1px;display:block;margin-bottom:10px}
+.record-word-form>div{display:flex;align-items:center;gap:8px}
+.record-word-form input{width:100%;min-width:0;min-height:44px;border:0;border-bottom:1px solid var(--yellow);border-radius:0;padding:8px 0;background:transparent;color:var(--yellow);font:20px var(--mono);outline-color:var(--red)}
+.record-word-form input::placeholder{font:13px var(--body);letter-spacing:1px;color:#c3c6c6}
+.record-word-form button{flex-shrink:0;min-height:44px;min-width:58px;padding:8px 10px;color:var(--blue);background:var(--yellow);border:0;font-size:12px}
+.record-word-form button:disabled{background:transparent;color:var(--yellow)}
+.record-word-message{font-size:11px;line-height:1.7;margin:8px 0 0;min-height:19px;color:var(--paper)}
+.map-letter{width:100%;display:flex;align-items:center;justify-content:space-between;gap:15px;border:0;background:transparent;color:var(--yellow);padding:0;min-height:55px;text-align:left}
+.map-letter small{font-size:10px;letter-spacing:2px;color:var(--paper)}
+.map-letter b{display:block;font-size:13px;letter-spacing:2px;font-weight:500;margin-top:5px}
+.letter-seams{display:flex;gap:5px}.letter-seams i{display:block;width:17px;height:20px;border:1px dashed #f5df4566}.letter-seams i.inked{background:var(--yellow);border-style:solid}
+#letter-sheet{width:min(360px,calc(100vw - 28px));padding:25px;background:var(--paper);color:var(--blue);border:0;box-shadow:6px 8px 0 #020c2760;max-height:calc(100dvh - 30px);overflow:auto;color-scheme:light}
+#letter-sheet::backdrop{background:#04102bce}
+#close-letter{float:right;width:44px;height:44px;margin:-14px -14px 0 0;font-size:25px;border:0;background:none;color:var(--blue)}
+.letter-heading{font:10px var(--mono);letter-spacing:2px;color:#52607e;display:block;margin-bottom:40px}
+#letter-sheet h2{font-size:23px;line-height:1.5;font-weight:500;margin:0 0 30px}
+.letter-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:20px 0;border-bottom:1px solid #071b5533;padding-bottom:14px}
+.letter-line small{font-size:11px;letter-spacing:2px}.letter-line button{min-width:120px;min-height:44px;border:0;border-bottom:1px solid var(--red);background:none;color:var(--blue);font:19px var(--mono);text-align:right}
+.letter-line button.empty{color:#071b5566;font-size:13px;letter-spacing:1px}
+#letter-ending{font-size:15px;line-height:2;margin-top:28px;white-space:pre-line}
+#letter-sheet[data-complete='true'] h2{color:var(--red)}
+#letter-sheet .letter-sign{font-size:11px;letter-spacing:2px;margin-top:36px;text-align:right}
+@media(max-height:720px){#clue-sheet[data-scene='record'] .record-table{height:220px;width:220px}#clue-sheet[data-scene='record'] .record-disc{width:192px;height:192px}#clue-sheet[data-scene='record'] .reading-mark{top:100px}#clue-sheet[data-scene='record'] .record-etch.etch-one{left:46px;top:18px}#clue-sheet[data-scene='record'] .record-etch.etch-two{left:20px;bottom:18px;font-size:6px}#clue-sheet[data-scene='record'] .record-center{width:65px;height:65px}.record-memories{margin:10px 0;min-height:58px}}
+
+#scene-letter{display:block;margin:0 auto;min-height:44px;padding:9px 18px;color:var(--yellow);background:transparent;border:0;border-bottom:1px solid var(--red);font-size:13px;letter-spacing:2px}
+#experience[data-focus] .atlas-heading,#experience[data-focus] .map-mementos{visibility:hidden}
+#experience[data-focus] #night-atlas{opacity:.23}
+
+/* A completed phrase becomes the opening of the letter and the final delivery. */
+#experience:is([data-phase='finale'],[data-phase='sent']){overflow:clip}
+#experience:is([data-phase='finale'],[data-phase='sent'])>#map-world,
+#experience:is([data-phase='finale'],[data-phase='sent'])>#call-panel,
+#experience:is([data-phase='finale'],[data-phase='sent'])>#music-controls,
+#experience:is([data-phase='finale'],[data-phase='sent'])>#explore-controls,
+#experience:is([data-phase='finale'],[data-phase='sent'])>.incoming-heading{visibility:hidden;pointer-events:none}
+#letter-sheet[data-complete='true'] .letter-line{display:none}
+#letter-sheet[data-complete='true'] #letter-title{font-size:27px;line-height:1.45;font-weight:500;letter-spacing:0}
+#replay-delivery{display:block;width:100%;min-height:44px;border:1px solid var(--blue);background:var(--yellow);color:var(--blue);font-size:13px;margin-top:20px}
+
+#clue-sheet #clue-body:empty{display:none}#clue-sheet #clue-title{margin-bottom:32px}.record-word-form label:empty,.radio-note-caption:empty,#letter-ending:empty{display:none}
+/* Three small paper animations, driven by the record or replayed by touch. */
+.record-memories{gap:26px;min-height:89px;margin:17px 0 10px;overflow:visible}
+.record-memories .memory-object{display:block;position:relative;width:57px;height:65px;flex:none;padding:0;border:0;background:none;color:var(--yellow);transform:rotate(-4deg);opacity:.5;cursor:pointer;overflow:visible;isolation:isolate;-webkit-tap-highlight-color:transparent;perspective:250px}
+.record-memories .memory-object.appeared{opacity:1}
+.record-memories .memory-object:focus-visible{outline:2px solid var(--yellow);outline-offset:8px}
+.record-memories .memory-calendar{background:none;border:0;margin:0;text-align:center}
+.calendar-still,.calendar-page{position:absolute;inset:4px 1px 0;background:var(--paper);color:var(--blue);border:1px solid #fdf1ba;box-shadow:2px 3px 0 #020c2755;transform-origin:50% 0;backface-visibility:hidden}
+.calendar-still>i,.calendar-page>i{display:block;position:static;width:auto;height:16px;margin:0;padding:1px 0 0;font:10px/14px var(--mono);font-style:normal;letter-spacing:2px;color:var(--yellow);background:var(--red)}
+.calendar-still>b,.calendar-page>b{display:block;font:31px/41px var(--mono);font-weight:400}
+.calendar-page{z-index:2}.memory-calendar[data-revealed='true'] .calendar-page{opacity:0;transform:translate(23px,69px) rotate(30deg) rotateX(-105deg)}
+.calendar-binding{position:absolute;left:0;top:0;right:0;height:8px;z-index:3;display:flex;justify-content:space-around;padding:0 6px}
+.calendar-binding>i{position:static;display:block;width:4px;height:9px;border:1px solid var(--blue);border-radius:2px;background:var(--yellow)}
+.calendar-curl{position:absolute;z-index:4;top:11px;left:5px;right:5px;height:3px;background:#fff8dc;opacity:0;transform-origin:left center}
+.record-memories .memory-candle{transform:rotate(3deg)}
+.candle-body{position:absolute;left:21px;top:31px;width:18px;height:34px;border:1px solid #f1e8bcaa;background:repeating-linear-gradient(130deg,var(--paper) 0 7px,var(--red) 7px 12px);box-shadow:2px 2px 0 #020c2740}
+.candle-body>i{position:absolute;left:0;right:0;top:0;height:5px;background:var(--paper);border-radius:0 0 40% 10%}
+.candle-wick{position:absolute;left:29px;top:23px;width:2px;height:10px;background:var(--paper)}
+.candle-flame{position:absolute;left:21px;top:2px;width:19px;height:29px;border-radius:72% 15% 60% 40%;background:var(--yellow);transform:scale(.1);transform-origin:50% 100%;opacity:0;rotate:8deg}
+.candle-flame>i{position:absolute;inset:11px 5px 2px 5px;background:var(--red);border-radius:70% 20% 50% 45%}
+.candle-glow{position:absolute;left:0;top:-12px;width:61px;height:61px;border-radius:50%;background:#f5df4520;box-shadow:0 0 24px #f5df451a;opacity:0;transform:scale(.1)}
+.memory-candle[data-revealed='true'] .candle-flame{opacity:1;transform:scale(1)}
+.memory-candle[data-revealed='true'] .candle-flame>i{animation:small-flame 1.2s ease-in-out infinite alternate;transform-origin:50% 90%}
+.memory-candle[data-revealed='true'] .candle-glow{opacity:1;transform:scale(1)}
+.candle-spark{position:absolute;left:22px;top:9px;width:5px;height:5px;background:var(--paper);border-radius:50%;opacity:0}
+.record-memories .memory-gift{margin:0;border:0;background:none;height:65px!important;transform:rotate(-4deg)}
+.gift-box{position:absolute;bottom:0;left:1px;right:1px;height:38px;background:var(--red);border:1px solid var(--yellow);z-index:2;box-shadow:2px 3px 0 #020c2740}
+.gift-box>i{position:absolute;left:23px;top:0;bottom:0;width:8px;background:var(--yellow)}
+.gift-lid{position:absolute;left:-2px;right:-2px;top:24px;height:10px;background:var(--red);border:1px solid var(--yellow);z-index:3;transform-origin:14% 50%}
+.gift-lid>i{position:absolute;left:26px;top:-1px;bottom:-1px;width:8px;background:var(--yellow)}
+.gift-lid>b:before,.gift-lid>b:after{content:'';position:absolute;width:20px;height:12px;border:2px solid var(--yellow);top:-14px;border-radius:70% 70% 0 70%;left:6px;transform:rotate(10deg)}
+.gift-lid>b:after{left:29px;transform:scaleX(-1) rotate(10deg)}
+.gift-inside{position:absolute;left:0;right:0;top:14px;font:27px var(--mono);color:var(--yellow);z-index:1;opacity:0;transform:translateY(15px) scale(.2)}
+.memory-gift[data-revealed='true'] .gift-lid{transform:translate(-7px,-32px) rotate(-18deg)}
+.memory-gift[data-revealed='true'] .gift-inside{opacity:1;transform:translateY(-8px) scale(1)}
+.gift-sparkles{position:absolute;left:0;right:0;top:17px;height:20px}
+.gift-sparkles>i{position:absolute;width:4px;height:4px;background:var(--yellow);border-radius:50%;opacity:0}.gift-sparkles>i:nth-child(1){left:10px}.gift-sparkles>i:nth-child(2){left:27px;background:var(--paper)}.gift-sparkles>i:nth-child(3){right:7px;background:var(--red)}
+@keyframes small-flame{from{transform:scale(.85) rotate(-9deg)}to{transform:scale(1.08) rotate(7deg)}}
+.record-suspended .candle-flame>i{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.memory-candle .candle-flame>i{animation:none!important}}
+@media(max-width:370px){.record-memories{gap:22px}}
+.record-memories .candle-body>i{width:auto;height:5px;left:0;right:0;top:0}
+.record-memories .candle-flame>i{width:auto;height:auto;inset:11px 5px 2px 5px}
+.record-memories .gift-sparkles>i{top:0;bottom:auto;left:auto}.record-memories .gift-sparkles>i:nth-child(1){left:10px}.record-memories .gift-sparkles>i:nth-child(2){left:27px}.record-memories .gift-sparkles>i:nth-child(3){right:7px}
+
+/* Let the playable object lead the scene, without a repeated chapter title. */
+#clue-sheet #clue-title,#clue-sheet #clue-english{display:none}
+#clue-sheet .scene-actions{margin-left:auto}
+#clue-sheet .clue-top{margin-bottom:24px}
+
+/* Shared chapter furniture; the playable objects retain their own palettes. */
+#clue-sheet{--chapter-ink:var(--yellow);--chapter-muted:#c2c8d4;--chapter-rule:#f1e8bc40;--chapter-ui:#071b55b8;--chapter-accent:var(--red);--chapter-surface:#071b55d9;background:transparent;font-family:var(--body);font-size:13px;line-height:1.6}
+#clue-sheet::backdrop{transition:background-color .36s ease}
+#clue-sheet[open]{animation:chapter-sheet-arrive .38s cubic-bezier(.2,.7,.2,1)}
+#clue-sheet .clue-ticket{display:flex;flex-direction:column;min-height:100dvh;padding:16px 24px 22px;background-color:var(--chapter-surface);background-image:linear-gradient(160deg,#ffffff00,#ffffff03 60%,#ffffff13);transition:background-color .36s ease,color .3s ease}
+#clue-sheet .clue-top{flex:none;position:relative;top:auto;width:100%;max-width:330px;height:44px;min-height:44px;margin:0 auto 24px}
+#clue-sheet .scene-actions{gap:8px;margin-left:auto}
+#clue-sheet #scene-sound,#clue-sheet #close-clue{display:grid;place-items:center;flex:none;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--chapter-rule);border-radius:0;background:var(--chapter-ui);color:var(--chapter-ink);box-shadow:0 2px 7px #020c2710;transition:color .3s,background-color .3s,border-color .3s}
+#clue-sheet #scene-sound{font:500 12px/1.4 var(--body);letter-spacing:.5px}
+#clue-sheet #close-clue{width:44px;padding:0;font:400 26px/1 var(--body)}
+#clue-sheet #clue-interaction{flex:none;max-width:330px;margin-bottom:24px}
+#clue-sheet .object-scene{animation:chapter-object-arrive .42s cubic-bezier(.2,.7,.2,1)}
+#clue-sheet #scene-response{width:100%;max-width:330px;margin:18px auto 10px;min-height:0;color:var(--chapter-ink);font:400 12px/1.6 var(--body);letter-spacing:.5px}
+#clue-sheet #scene-response:empty{display:none}
+#clue-sheet #scene-letter{width:100%;max-width:330px;margin:16px auto 0;min-height:44px;padding:10px 16px;border:1px solid var(--chapter-rule);background:var(--chapter-ui);color:var(--chapter-ink);font:500 13px/1.6 var(--body);letter-spacing:.5px;box-shadow:0 2px 7px #020c2710}
+#clue-sheet .scene-roam{position:relative;z-index:2;display:grid;flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:330px;margin:auto auto 0;padding-top:12px;border-top:1px solid var(--chapter-rule)}
+#clue-sheet .scene-roam button{min-width:0;min-height:44px;padding:8px 4px;border:0;border-bottom:1px solid transparent;color:var(--chapter-muted);font:500 12px/1.5 var(--body);letter-spacing:.5px}
+#clue-sheet .scene-roam button[aria-current='true']{color:var(--chapter-ink);border-bottom-color:var(--chapter-accent)}
+#clue-sheet .radio-machine{box-shadow:0 5px 14px #020c272b}
+#clue-sheet .radio-note{box-shadow:0 3px 9px #020c2714}
+#clue-sheet .record-disc{box-shadow:0 0 0 1px #4a6194,0 6px 18px #020a2338}
+#clue-sheet .radio-submit,#clue-sheet .record-word-form button{min-height:44px;font:600 13px/1.5 var(--body)!important;letter-spacing:.5px;border:1px solid #10245438;box-shadow:0 2px 5px #020c2710}
+#clue-sheet .record-word-form button{min-width:76px}
+#clue-sheet .radio-note-message,#clue-sheet .record-word-message{font:400 11px/1.5 var(--body);min-height:17px}
+#clue-sheet .record-controls span,#clue-sheet .record-word-form label{font:400 12px/1.6 var(--body);letter-spacing:.5px}
+@keyframes chapter-sheet-arrive{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes chapter-object-arrive{from{opacity:.4;transform:translateY(12px) rotate(.4deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@media(max-width:370px){#clue-sheet .clue-ticket{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){#clue-sheet,#clue-sheet .clue-ticket,#clue-sheet .object-scene{animation:none!important;transition:none!important}}
